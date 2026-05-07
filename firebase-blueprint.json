@@ -1,0 +1,67 @@
+{
+  "entities": {
+    "User": {
+      "title": "User",
+      "description": "System user with role and profile info",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string" },
+        "displayName": { "type": "string" },
+        "photoURL": { "type": "string" },
+        "role": { "type": "string", "enum": ["admin", "analyst"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email"]
+    },
+    "Transaction": {
+      "title": "Transaction",
+      "description": "Financial transaction details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "userId": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "merchant": { "type": "string" },
+        "location": { "type": "string" },
+        "category": { "type": "string" },
+        "isFraud": { "type": "boolean" },
+        "riskScore": { "type": "number" },
+        "fraudReason": { "type": "string" },
+        "status": { "type": "string", "enum": ["genuine", "fraudulent", "suspicious"] },
+        "aiExplanation": { "type": "string" }
+      },
+      "required": ["amount", "timestamp", "merchant"]
+    },
+    "Alert": {
+      "title": "Alert",
+      "description": "Real-time fraud alert",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "transactionId": { "type": "string" },
+        "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "resolved": { "type": "boolean" },
+        "resolvedAt": { "type": "string", "format": "date-time" },
+        "resolvedBy": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "User",
+      "description": "User profiles"
+    },
+    "/transactions/{transactionId}": {
+      "schema": "Transaction",
+      "description": "Transaction records"
+    },
+    "/alerts/{alertId}": {
+      "schema": "Alert",
+      "description": "Fraud alerts"
+    }
+  }
+}
